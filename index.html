@@ -1,0 +1,2399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visora - Platform Desain Grafis Online</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #9d8ef1;
+            --primary-light: #c5b9ff;
+            --primary-dark: #7b6cd9;
+            --secondary-color: #f0edff;
+            --dark-color: #333344;
+            --light-color: #f8f9fa;
+            --success-color: #4ade80;
+            --danger-color: #f87171;
+            --warning-color: #fbbf24;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0edff 100%);
+            min-height: 100vh;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(to right, var(--primary-light), var(--primary-color));
+        }
+        
+        .card-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: none;
+            border-radius: 15px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 25px;
+            font-weight: 500;
+            border-radius: 8px;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 8px;
+            padding: 10px 25px;
+            font-weight: 500;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .nav-link {
+            color: var(--dark-color);
+            font-weight: 500;
+            margin: 0 10px;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+        
+        .hero-section {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0edff 100%);
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--primary-dark), var(--primary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--primary-color);
+            bottom: -15px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .text-center .section-title:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .feature-card {
+            height: 100%;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .template-card {
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .template-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .template-img {
+            height: 200px;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 3rem;
+        }
+        
+        .pricing-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--primary-color);
+            position: relative;
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .price {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #666;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            margin-top: 40px;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Auth pages styling */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 20px;
+        }
+        
+        .auth-title {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(157, 142, 241, 0.25);
+        }
+        
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .alert {
+            border-radius: 10px;
+            padding: 15px 20px;
+        }
+        
+        /* Dashboard styling */
+        .dashboard-container {
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            background-color: var(--dark-color);
+            color: white;
+            min-height: 100vh;
+            padding: 0;
+        }
+        
+        .sidebar-header {
+            padding: 25px 20px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            color: #ddd;
+            padding: 12px 20px;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            color: white;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .sidebar-menu i {
+            width: 25px;
+            margin-right: 10px;
+        }
+        
+        .main-content {
+            padding: 30px;
+            background-color: #f9f9f9;
+        }
+        
+        .dashboard-header {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-title {
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 0;
+        }
+        
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .design-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .design-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .design-preview {
+            height: 180px;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+        
+        .design-info {
+            padding: 15px;
+        }
+        
+        .design-title {
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+        
+        .design-date {
+            font-size: 0.85rem;
+            color: #888;
+        }
+        
+        /* Design editor styling */
+        .editor-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .editor-header {
+            background-color: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .editor-toolbar {
+            background-color: white;
+            padding: 15px;
+            border-right: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            width: 70px;
+            align-items: center;
+        }
+        
+        .editor-toolbar .btn {
+            margin-bottom: 15px;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--dark-color);
+            border: 1px solid #eee;
+        }
+        
+        .editor-toolbar .btn:hover {
+            background-color: var(--secondary-color);
+            color: var(--primary-color);
+        }
+        
+        .editor-toolbar .btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .editor-main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        
+        .editor-canvas-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-color: #f0f0f0;
+            overflow: auto;
+        }
+        
+        .editor-canvas {
+            width: 800px;
+            height: 600px;
+            background-color: white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .editor-sidebar {
+            width: 300px;
+            background-color: white;
+            border-left: 1px solid #eee;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .sidebar-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .property-group {
+            margin-bottom: 25px;
+        }
+        
+        .property-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .element-item {
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: move;
+            display: flex;
+            align-items: center;
+        }
+        
+        .element-item:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--primary-light);
+        }
+        
+        .element-icon {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-light);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .canvas-element {
+            position: absolute;
+            border: 1px dashed #ccc;
+            cursor: move;
+        }
+        
+        .canvas-element.selected {
+            border: 2px solid var(--primary-color);
+        }
+        
+        .element-resize-handle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            right: -5px;
+            bottom: -5px;
+            cursor: nwse-resize;
+        }
+        
+        .element-rotate-handle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            cursor: grab;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .sidebar {
+                min-height: auto;
+            }
+            
+            .editor-main {
+                flex-direction: column;
+            }
+            
+            .editor-toolbar {
+                width: 100%;
+                flex-direction: row;
+                justify-content: center;
+                padding: 10px;
+                border-right: none;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .editor-toolbar .btn {
+                margin: 0 5px;
+            }
+            
+            .editor-sidebar {
+                width: 100%;
+                border-left: none;
+                border-top: 1px solid #eee;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .auth-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Application will be dynamically loaded here -->
+    <div id="app"></div>
+
+    <!-- Templates for different pages -->
+    <template id="home-page">
+        <!-- Navigation -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-3" href="#" style="color: var(--primary-color);">
+                    <i class="fas fa-palette me-2"></i>Visora
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto me-3">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#features">Fitur</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#templates">Template</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#pricing">Harga</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">Tentang</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex">
+                        <button class="btn btn-outline-primary me-2" id="loginBtn">Masuk</button>
+                        <button class="btn btn-primary" id="registerBtn">Daftar Gratis</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6">
+                        <h1 class="hero-title">Desain Grafis Mudah untuk Semua Orang</h1>
+                        <p class="hero-subtitle">
+                            Platform desain grafis berbasis web yang membantu Anda membuat desain visual yang menarik 
+                            secara cepat, praktis, dan profesional tanpa keahlian khusus.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <button class="btn btn-primary btn-lg" id="startDesignBtn">
+                                <i class="fas fa-paint-brush me-2"></i>Mulai Mendesain
+                            </button>
+                            <button class="btn btn-outline-primary btn-lg" id="exploreTemplatesBtn">
+                                <i class="fas fa-th-large me-2"></i>Jelajahi Template
+                            </button>
+                        </div>
+                        <div class="mt-5">
+                            <p class="text-muted mb-2"><i class="fas fa-check-circle text-success me-2"></i> Tidak perlu keahlian desain</p>
+                            <p class="text-muted mb-2"><i class="fas fa-check-circle text-success me-2"></i> Ribuan template siap pakai</p>
+                            <p class="text-muted mb-2"><i class="fas fa-check-circle text-success me-2"></i> Alat AI untuk desain cerdas</p>
+                            <p class="text-muted"><i class="fas fa-check-circle text-success me-2"></i> Kolaborasi tim secara real-time</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="card-shadow p-4 mt-5 mt-lg-0">
+                            <div class="template-img rounded">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="p-3">
+                                <h5 class="fw-bold">Contoh Desain Instagram</h5>
+                                <p class="text-muted">Template siap edit untuk postingan media sosial Anda.</p>
+                                <button class="btn btn-sm btn-outline-primary">Gunakan Template</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-5" id="features">
+            <div class="container">
+                <h2 class="section-title text-center">Fitur Unggulan Visora</h2>
+                <div class="row g-4 mt-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card card-shadow feature-card h-100 p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-magic"></i>
+                            </div>
+                            <h5 class="fw-bold">AI Design Assistant</h5>
+                            <p class="text-muted">Rekomendasi desain otomatis, generate gambar dari teks, dan magic resize untuk efisiensi waktu.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card card-shadow feature-card h-100 p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-sliders-h"></i>
+                            </div>
+                            <h5 class="fw-bold">Editor Drag & Drop</h5>
+                            <p class="text-muted">Editor visual intuitif dengan sistem drag and drop, grid, ruler, dan alignment otomatis.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card card-shadow feature-card h-100 p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h5 class="fw-bold">Kolaborasi Tim</h5>
+                            <p class="text-muted">Edit desain secara real-time dengan anggota tim, beri komentar, dan bagikan dengan mudah.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card card-shadow feature-card h-100 p-4">
+                            <div class="feature-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h5 class="fw-bold">Penyimpanan Cloud</h5>
+                            <p class="text-muted">Autosave ke cloud, version history, dan ekspor dalam berbagai format (PNG, JPG, PDF, MP4).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Templates Section -->
+        <section class="py-5 bg-light" id="templates">
+            <div class="container">
+                <h2 class="section-title text-center">Template Populer</h2>
+                <div class="row g-4 mt-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="template-card card-shadow">
+                            <div class="template-img">
+                                <i class="fab fa-instagram"></i>
+                            </div>
+                            <div class="p-3">
+                                <h6 class="fw-bold">Instagram Post</h6>
+                                <small class="text-muted">1080x1080 px</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="template-card card-shadow">
+                            <div class="template-img">
+                                <i class="fas fa-presentation"></i>
+                            </div>
+                            <div class="p-3">
+                                <h6 class="fw-bold">Slide Presentasi</h6>
+                                <small class="text-muted">1920x1080 px</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="template-card card-shadow">
+                            <div class="template-img">
+                                <i class="fas fa-newspaper"></i>
+                            </div>
+                            <div class="p-3">
+                                <h6 class="fw-bold">Poster</h6>
+                                <small class="text-muted">A4 / 2480x3508 px</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="template-card card-shadow">
+                            <div class="template-img">
+                                <i class="fas fa-flag"></i>
+                            </div>
+                            <div class="p-3">
+                                <h6 class="fw-bold">Banner Website</h6>
+                                <small class="text-muted">1200x400 px</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="py-5" id="pricing">
+            <div class="container">
+                <h2 class="section-title text-center">Pilih Paket Anda</h2>
+                <div class="row g-4 mt-4 justify-content-center">
+                    <div class="col-lg-4">
+                        <div class="card card-shadow pricing-card h-100 p-4">
+                            <div class="card-body text-center">
+                                <h5 class="fw-bold">Gratis</h5>
+                                <div class="price mt-3">Rp 0<span>/bulan</span></div>
+                                <p class="text-muted">Coba fitur dasar Visora</p>
+                                <ul class="list-unstyled mt-4 text-start">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> 5 desain per bulan</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Template terbatas</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Ekspor dengan watermark</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Penyimpanan 100 MB</li>
+                                    <li class="mb-2"><i class="fas fa-times text-danger me-2"></i> Fitur AI</li>
+                                    <li class="mb-2"><i class="fas fa-times text-danger me-2"></i> Kolaborasi tim</li>
+                                </ul>
+                                <button class="btn btn-outline-primary mt-4 w-100" id="startFreeBtn">Mulai Gratis</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="card card-shadow pricing-card h-100 p-4 popular">
+                            <div class="popular-badge">POPULER</div>
+                            <div class="card-body text-center">
+                                <h5 class="fw-bold">Premium</h5>
+                                <div class="price mt-3">Rp 79.000<span>/bulan</span></div>
+                                <p class="text-muted">Cocok untuk profesional & bisnis</p>
+                                <ul class="list-unstyled mt-4 text-start">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Desain tanpa batas</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Semua template</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Ekspor tanpa watermark</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Penyimpanan 10 GB</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Semua fitur AI</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Kolaborasi tim (5 anggota)</li>
+                                </ul>
+                                <button class="btn btn-primary mt-4 w-100" id="goPremiumBtn">Upgrade ke Premium</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 mb-4">
+                        <h3 class="fw-bold mb-3" style="color: var(--primary-light);">
+                            <i class="fas fa-palette me-2"></i>Visora
+                        </h3>
+                        <p>Platform desain grafis berbasis web yang mudah digunakan untuk pelajar, mahasiswa, UMKM, content creator, dan marketer.</p>
+                        <div class="mt-4">
+                            <a href="#" class="me-3"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="me-3"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="me-3"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h5 class="fw-bold mb-3">Produk</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#">Fitur</a></li>
+                            <li class="mb-2"><a href="#">Template</a></li>
+                            <li class="mb-2"><a href="#">Harga</a></li>
+                            <li><a href="#">Integrasi</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-2 col-md-6 mb-4">
+                        <h5 class="fw-bold mb-3">Sumber Daya</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><a href="#">Blog</a></li>
+                            <li class="mb-2"><a href="#">Tutorial</a></li>
+                            <li class="mb-2"><a href="#">Dukungan</a></li>
+                            <li><a href="#">API</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-12 mb-4">
+                        <h5 class="fw-bold mb-3">Tetap Terhubung</h5>
+                        <p>Berlangganan newsletter untuk mendapatkan tips desain dan penawaran terbaru.</p>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Email Anda">
+                            <button class="btn btn-primary" type="button">Berlangganan</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="copyright text-center">
+                    <p>&copy; 2023 Visora. Hak cipta dilindungi.</p>
+                </div>
+            </div>
+        </footer>
+    </template>
+
+    <template id="login-page">
+        <div class="auth-container gradient-bg">
+            <div class="auth-card card-shadow bg-white">
+                <div class="auth-logo">
+                    <i class="fas fa-palette me-2"></i>Visora
+                </div>
+                <h2 class="auth-title">Masuk ke Akun Anda</h2>
+                
+                <div id="loginAlert" class="alert alert-danger d-none" role="alert"></div>
+                
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="loginEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="loginEmail" placeholder="nama@contoh.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="loginPassword" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="loginPassword" placeholder="Minimal 6 karakter" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Ingat saya</label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Masuk</button>
+                    
+                    <div class="text-center mt-3">
+                        <a href="#" id="forgotPasswordLink">Lupa password?</a>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <p class="mb-2">Atau masuk dengan</p>
+                        <button type="button" class="btn btn-outline-secondary w-100 mb-2" id="googleLoginBtn">
+                            <i class="fab fa-google me-2"></i>Google
+                        </button>
+                    </div>
+                    
+                    <div class="auth-switch">
+                        <p>Belum punya akun? <a href="#" id="goToRegisterLink">Daftar di sini</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <template id="register-page">
+        <div class="auth-container gradient-bg">
+            <div class="auth-card card-shadow bg-white">
+                <div class="auth-logo">
+                    <i class="fas fa-palette me-2"></i>Visora
+                </div>
+                <h2 class="auth-title">Buat Akun Baru</h2>
+                
+                <div id="registerAlert" class="alert alert-danger d-none" role="alert"></div>
+                
+                <form id="registerForm">
+                    <div class="mb-3">
+                        <label for="registerName" class="form-label">Nama Lengkap</label>
+                        <input type="text" class="form-control" id="registerName" placeholder="Nama Anda" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="registerEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="registerEmail" placeholder="nama@contoh.com" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="registerPassword" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="registerPassword" placeholder="Minimal 6 karakter" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="registerConfirmPassword" class="form-label">Konfirmasi Password</label>
+                        <input type="password" class="form-control" id="registerConfirmPassword" placeholder="Ketik ulang password" required>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="acceptTerms" required>
+                        <label class="form-check-label" for="acceptTerms">Saya setuju dengan <a href="#">Syarat & Ketentuan</a></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2">Daftar Akun</button>
+                    
+                    <div class="text-center mt-4">
+                        <p class="mb-2">Atau daftar dengan</p>
+                        <button type="button" class="btn btn-outline-secondary w-100 mb-2" id="googleRegisterBtn">
+                            <i class="fab fa-google me-2"></i>Google
+                        </button>
+                    </div>
+                    
+                    <div class="auth-switch">
+                        <p>Sudah punya akun? <a href="#" id="goToLoginLink">Masuk di sini</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <template id="dashboard-page">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h3 class="text-center" style="color: var(--primary-light);">
+                        <i class="fas fa-palette me-2"></i>Visora
+                    </h3>
+                </div>
+                <div class="sidebar-menu">
+                    <a href="#" class="active" data-page="dashboard-main">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                    <a href="#" data-page="design-editor">
+                        <i class="fas fa-plus-circle"></i> Desain Baru
+                    </a>
+                    <a href="#" data-page="my-designs">
+                        <i class="fas fa-th-large"></i> Desain Saya
+                    </a>
+                    <a href="#" data-page="templates-page">
+                        <i class="fas fa-layer-group"></i> Template
+                    </a>
+                    <a href="#" data-page="collaboration">
+                        <i class="fas fa-users"></i> Kolaborasi
+                    </a>
+                    <a href="#" data-page="ai-tools">
+                        <i class="fas fa-robot"></i> AI Tools
+                    </a>
+                    <a href="#" data-page="account-settings">
+                        <i class="fas fa-user-cog"></i> Pengaturan
+                    </a>
+                </div>
+                <div class="sidebar-footer mt-auto p-3 text-center">
+                    <div class="user-avatar mx-auto mb-2" id="userAvatar">U</div>
+                    <p class="mb-1" id="userName">User Name</p>
+                    <small class="text-muted" id="userType">Free User</small>
+                    <div class="mt-3">
+                        <button class="btn btn-sm btn-outline-light w-100" id="logoutBtn">Keluar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="main-content">
+                <div class="dashboard-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="dashboard-title" id="dashboardTitle">Dashboard</h3>
+                        <div class="d-flex align-items-center">
+                            <button class="btn btn-primary me-2" id="createDesignBtn">
+                                <i class="fas fa-plus-circle me-2"></i>Desain Baru
+                            </button>
+                            <div class="dropdown">
+                                <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    <i class="fas fa-bell"></i>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li><h6 class="dropdown-header">Notifikasi</h6></li>
+                                    <li><a class="dropdown-item" href="#">Desain Anda telah disimpan</a></li>
+                                    <li><a class="dropdown-item" href="#">Template baru tersedia</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#">Lihat semua notifikasi</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Content -->
+                <div id="dashboardContent">
+                    <!-- Dashboard Main -->
+                    <div class="dashboard-page" id="dashboard-main">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="card card-shadow p-4 mb-4">
+                                    <h5 class="fw-bold mb-3">Selamat Datang, <span id="welcomeUserName">User</span>!</h5>
+                                    <p>Mulai buat desain visual yang menarik untuk media sosial, presentasi, poster, atau kebutuhan branding Anda.</p>
+                                    <div class="row mt-4">
+                                        <div class="col-md-4 mb-3">
+                                            <div class="card bg-light p-3 text-center">
+                                                <h4 class="fw-bold text-primary" id="designCount">0</h4>
+                                                <p class="mb-0">Desain</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <div class="card bg-light p-3 text-center">
+                                                <h4 class="fw-bold text-primary" id="templateCount">15</h4>
+                                                <p class="mb-0">Template Tersedia</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-4 mb-3">
+                                            <div class="card bg-light p-3 text-center">
+                                                <h4 class="fw-bold text-primary" id="storageUsed">0%</h4>
+                                                <p class="mb-0">Penyimpanan</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card card-shadow p-4 mb-4">
+                                    <h5 class="fw-bold mb-3">Desain Terbaru</h5>
+                                    <div class="row" id="recentDesigns">
+                                        <!-- Recent designs will be loaded here -->
+                                    </div>
+                                    <div class="text-center mt-3">
+                                        <a href="#" class="text-primary" data-page="my-designs">Lihat Semua Desain</a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-lg-4">
+                                <div class="card card-shadow p-4 mb-4">
+                                    <h5 class="fw-bold mb-3">Aktivitas Terbaru</h5>
+                                    <div class="activity-list">
+                                        <div class="d-flex mb-3">
+                                            <div class="activity-icon bg-primary rounded-circle text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-save"></i>
+                                            </div>
+                                            <div>
+                                                <p class="mb-1 fw-bold">Desain "Poster Promo" disimpan</p>
+                                                <small class="text-muted">5 menit yang lalu</small>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex mb-3">
+                                            <div class="activity-icon bg-success rounded-circle text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-download"></i>
+                                            </div>
+                                            <div>
+                                                <p class="mb-1 fw-bold">Desain diunduh sebagai PNG</p>
+                                                <small class="text-muted">2 jam yang lalu</small>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex">
+                                            <div class="activity-icon bg-warning rounded-circle text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px;">
+                                                <i class="fas fa-user-plus"></i>
+                                            </div>
+                                            <div>
+                                                <p class="mb-1 fw-bold">Anda berlangganan premium</p>
+                                                <small class="text-muted">1 hari yang lalu</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card card-shadow p-4">
+                                    <h5 class="fw-bold mb-3">Paket Anda</h5>
+                                    <div class="mb-3">
+                                        <h6 class="fw-bold" id="userPlan">Free Plan</h6>
+                                        <div class="progress" style="height: 10px;">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                        <small class="text-muted">3 dari 10 desain digunakan</small>
+                                    </div>
+                                    <button class="btn btn-primary w-100" id="upgradePlanBtn">Upgrade ke Premium</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- My Designs -->
+                    <div class="dashboard-page d-none" id="my-designs">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="fw-bold">Desain Saya</h4>
+                            <div>
+                                <button class="btn btn-outline-primary me-2">Filter</button>
+                                <button class="btn btn-outline-primary">Urutkan</button>
+                            </div>
+                        </div>
+                        <div class="row" id="allDesigns">
+                            <!-- All designs will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Templates Page -->
+                    <div class="dashboard-page d-none" id="templates-page">
+                        <h4 class="fw-bold mb-4">Template</h4>
+                        <div class="row" id="templateGallery">
+                            <!-- Templates will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- AI Tools -->
+                    <div class="dashboard-page d-none" id="ai-tools">
+                        <h4 class="fw-bold mb-4">AI Design Tools</h4>
+                        <div class="card card-shadow p-4 mb-4">
+                            <h5 class="fw-bold mb-3">AI Design Suggestion</h5>
+                            <p>Masukkan deskripsi desain yang Anda inginkan, dan AI akan membuat rekomendasi untuk Anda.</p>
+                            <div class="mb-3">
+                                <label for="aiPrompt" class="form-label">Deskripsi Desain</label>
+                                <textarea class="form-control" id="aiPrompt" rows="3" placeholder="Contoh: Poster untuk promo produk makanan dengan warna cerah"></textarea>
+                            </div>
+                            <button class="btn btn-primary" id="generateAISuggestion">Generate Suggestion</button>
+                        </div>
+                        
+                        <div class="card card-shadow p-4">
+                            <h5 class="fw-bold mb-3">Magic Resize</h5>
+                            <p>Ubah ukuran desain Anda ke berbagai format media sosial dengan sekali klik.</p>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="instagramResize">
+                                        <label class="form-check-label" for="instagramResize">
+                                            Instagram (1080x1080)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="facebookResize">
+                                        <label class="form-check-label" for="facebookResize">
+                                            Facebook (1200x630)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="twitterResize">
+                                        <label class="form-check-label" for="twitterResize">
+                                            Twitter (1200x675)
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="linkedinResize">
+                                        <label class="form-check-label" for="linkedinResize">
+                                            LinkedIn (1200x627)
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary mt-4" id="resizeDesignBtn">Resize Sekarang</button>
+                        </div>
+                    </div>
+
+                    <!-- Account Settings -->
+                    <div class="dashboard-page d-none" id="account-settings">
+                        <h4 class="fw-bold mb-4">Pengaturan Akun</h4>
+                        <div class="card card-shadow p-4">
+                            <h5 class="fw-bold mb-4">Informasi Profil</h5>
+                            <form id="profileForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="profileName" class="form-label">Nama Lengkap</label>
+                                        <input type="text" class="form-control" id="profileName">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="profileEmail" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="profileEmail">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                            </form>
+                            
+                            <hr class="my-4">
+                            
+                            <h5 class="fw-bold mb-3">Keamanan</h5>
+                            <form id="passwordForm">
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="currentPassword" class="form-label">Password Saat Ini</label>
+                                        <input type="password" class="form-control" id="currentPassword">
+                                    </div>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="newPassword" class="form-label">Password Baru</label>
+                                        <input type="password" class="form-control" id="newPassword">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="confirmNewPassword" class="form-label">Konfirmasi Password Baru</label>
+                                        <input type="password" class="form-control" id="confirmNewPassword">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Ubah Password</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="design-editor">
+        <div class="editor-container">
+            <div class="editor-header">
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary me-3" id="backToDashboardBtn">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h5 class="fw-bold mb-0">Editor Desain</h5>
+                    <div class="ms-3">
+                        <input type="text" class="form-control form-control-sm" placeholder="Nama Desain" id="designName" value="Desain Saya">
+                    </div>
+                </div>
+                <div class="d-flex align-items-center">
+                    <button class="btn btn-outline-secondary me-2" id="undoBtn" title="Undo">
+                        <i class="fas fa-undo"></i>
+                    </button>
+                    <button class="btn btn-outline-secondary me-2" id="redoBtn" title="Redo">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                    <button class="btn btn-outline-secondary me-2" id="zoomOutBtn" title="Zoom Out">
+                        <i class="fas fa-search-minus"></i>
+                    </button>
+                    <span class="me-2" id="zoomLevel">100%</span>
+                    <button class="btn btn-outline-secondary me-2" id="zoomInBtn" title="Zoom In">
+                        <i class="fas fa-search-plus"></i>
+                    </button>
+                    <button class="btn btn-primary me-2" id="saveDesignBtn">
+                        <i class="fas fa-save me-1"></i> Simpan
+                    </button>
+                    <button class="btn btn-success" id="exportDesignBtn">
+                        <i class="fas fa-download me-1"></i> Ekspor
+                    </button>
+                </div>
+            </div>
+            
+            <div class="editor-main">
+                <div class="editor-toolbar">
+                    <button class="btn" id="selectTool" title="Select Tool">
+                        <i class="fas fa-mouse-pointer"></i>
+                    </button>
+                    <button class="btn" id="textTool" title="Text Tool">
+                        <i class="fas fa-font"></i>
+                    </button>
+                    <button class="btn" id="shapeTool" title="Shape Tool">
+                        <i class="fas fa-square"></i>
+                    </button>
+                    <button class="btn" id="imageTool" title="Image Tool">
+                        <i class="fas fa-image"></i>
+                    </button>
+                    <button class="btn" id="drawTool" title="Draw Tool">
+                        <i class="fas fa-pencil-alt"></i>
+                    </button>
+                    <button class="btn" id="eraserTool" title="Eraser Tool">
+                        <i class="fas fa-eraser"></i>
+                    </button>
+                </div>
+                
+                <div class="editor-canvas-container">
+                    <div class="editor-canvas" id="canvas">
+                        <!-- Canvas elements will be added here -->
+                    </div>
+                </div>
+                
+                <div class="editor-sidebar">
+                    <div class="sidebar-title">Properties</div>
+                    <div class="property-group">
+                        <label class="property-label">Canvas Size</label>
+                        <select class="form-select form-select-sm" id="canvasSize">
+                            <option value="custom">Custom</option>
+                            <option value="instagram">Instagram (1080x1080)</option>
+                            <option value="facebook">Facebook Post (1200x630)</option>
+                            <option value="presentation">Presentation (1920x1080)</option>
+                            <option value="poster">Poster A4 (2480x3508)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="property-group">
+                        <label class="property-label">Background</label>
+                        <div class="d-flex mb-2">
+                            <button class="btn btn-sm btn-outline-secondary me-2" id="bgSolid">Solid</button>
+                            <button class="btn btn-sm btn-outline-secondary" id="bgGradient">Gradient</button>
+                        </div>
+                        <input type="color" class="form-control form-control-color" id="bgColor" value="#ffffff" title="Choose background color">
+                    </div>
+                    
+                    <div class="property-group">
+                        <label class="property-label">Elements</label>
+                        <div id="elementsList">
+                            <div class="element-item" data-type="text">
+                                <div class="element-icon">
+                                    <i class="fas fa-font"></i>
+                                </div>
+                                <div>Text Box</div>
+                            </div>
+                            <div class="element-item" data-type="rectangle">
+                                <div class="element-icon">
+                                    <i class="fas fa-square"></i>
+                                </div>
+                                <div>Rectangle</div>
+                            </div>
+                            <div class="element-item" data-type="circle">
+                                <div class="element-icon">
+                                    <i class="fas fa-circle"></i>
+                                </div>
+                                <div>Circle</div>
+                            </div>
+                            <div class="element-item" data-type="image">
+                                <div class="element-icon">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                                <div>Image</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="property-group">
+                        <label class="property-label">Layers</label>
+                        <div id="layersList">
+                            <!-- Layers will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Main application JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // App state
+            const state = {
+                currentUser: null,
+                currentPage: 'home',
+                designs: [],
+                users: [],
+                currentDesign: null,
+                canvasElements: [],
+                selectedElement: null,
+                zoomLevel: 100
+            };
+            
+            // Initialize the app
+            initApp();
+            
+            function initApp() {
+                // Load users and designs from localStorage
+                loadDataFromStorage();
+                
+                // Check if user is logged in
+                checkLoginStatus();
+                
+                // Set up event listeners
+                setupEventListeners();
+                
+                // Load the current page
+                loadPage(state.currentPage);
+            }
+            
+            function loadDataFromStorage() {
+                // Load users from localStorage
+                const storedUsers = localStorage.getItem('visora_users');
+                if (storedUsers) {
+                    state.users = JSON.parse(storedUsers);
+                } else {
+                    // Create default admin user
+                    state.users = [
+                        {
+                            id: 1,
+                            name: 'Admin Visora',
+                            email: 'admin@visora.com',
+                            password: '123456', // In a real app, this should be hashed
+                            type: 'premium',
+                            joinDate: new Date().toISOString()
+                        }
+                    ];
+                    saveUsersToStorage();
+                }
+                
+                // Load designs from localStorage
+                const storedDesigns = localStorage.getItem('visora_designs');
+                if (storedDesigns) {
+                    state.designs = JSON.parse(storedDesigns);
+                } else {
+                    // Create some sample designs
+                    state.designs = [
+                        {
+                            id: 1,
+                            name: 'Poster Promo Musim Panas',
+                            type: 'poster',
+                            createdAt: '2023-06-15',
+                            thumbnail: 'fas fa-sun',
+                            userId: 1
+                        },
+                        {
+                            id: 2,
+                            name: 'Instagram Story Produk Baru',
+                            type: 'instagram',
+                            createdAt: '2023-06-18',
+                            thumbnail: 'fab fa-instagram',
+                            userId: 1
+                        },
+                        {
+                            id: 3,
+                            name: 'Slide Presentasi Laporan Tahunan',
+                            type: 'presentation',
+                            createdAt: '2023-06-20',
+                            thumbnail: 'fas fa-chart-line',
+                            userId: 1
+                        }
+                    ];
+                    saveDesignsToStorage();
+                }
+            }
+            
+            function saveUsersToStorage() {
+                localStorage.setItem('visora_users', JSON.stringify(state.users));
+            }
+            
+            function saveDesignsToStorage() {
+                localStorage.setItem('visora_designs', JSON.stringify(state.designs));
+            }
+            
+            function checkLoginStatus() {
+                const session = localStorage.getItem('visora_session');
+                if (session) {
+                    const sessionData = JSON.parse(session);
+                    const user = state.users.find(u => u.email === sessionData.email);
+                    if (user) {
+                        state.currentUser = user;
+                        state.currentPage = 'dashboard';
+                    }
+                }
+            }
+            
+            function setupEventListeners() {
+                // Event delegation for all dynamic elements
+                document.getElementById('app').addEventListener('click', function(e) {
+                    // Handle navigation
+                    if (e.target.matches('[data-page]') || e.target.closest('[data-page]')) {
+                        e.preventDefault();
+                        const page = e.target.matches('[data-page]') ? 
+                            e.target.getAttribute('data-page') : 
+                            e.target.closest('[data-page]').getAttribute('data-page');
+                        loadPage(page);
+                    }
+                    
+                    // Handle login/register buttons
+                    if (e.target.id === 'loginBtn' || e.target.closest('#loginBtn')) {
+                        e.preventDefault();
+                        loadPage('login');
+                    }
+                    
+                    if (e.target.id === 'registerBtn' || e.target.closest('#registerBtn')) {
+                        e.preventDefault();
+                        loadPage('register');
+                    }
+                    
+                    if (e.target.id === 'startFreeBtn' || e.target.closest('#startFreeBtn')) {
+                        e.preventDefault();
+                        loadPage('register');
+                    }
+                    
+                    if (e.target.id === 'goPremiumBtn' || e.target.closest('#goPremiumBtn')) {
+                        e.preventDefault();
+                        alert('Fitur upgrade ke premium akan segera tersedia!');
+                    }
+                    
+                    if (e.target.id === 'startDesignBtn' || e.target.closest('#startDesignBtn')) {
+                        e.preventDefault();
+                        if (state.currentUser) {
+                            loadPage('design-editor');
+                        } else {
+                            loadPage('login');
+                        }
+                    }
+                    
+                    if (e.target.id === 'exploreTemplatesBtn' || e.target.closest('#exploreTemplatesBtn')) {
+                        e.preventDefault();
+                        if (state.currentUser) {
+                            loadPage('dashboard');
+                            setTimeout(() => {
+                                loadPage('templates-page');
+                            }, 10);
+                        } else {
+                            loadPage('login');
+                        }
+                    }
+                    
+                    // Handle create design button in dashboard
+                    if (e.target.id === 'createDesignBtn' || e.target.closest('#createDesignBtn')) {
+                        e.preventDefault();
+                        loadPage('design-editor');
+                    }
+                    
+                    // Handle logout
+                    if (e.target.id === 'logoutBtn' || e.target.closest('#logoutBtn')) {
+                        e.preventDefault();
+                        logout();
+                    }
+                    
+                    // Handle back to dashboard from editor
+                    if (e.target.id === 'backToDashboardBtn' || e.target.closest('#backToDashboardBtn')) {
+                        e.preventDefault();
+                        loadPage('dashboard');
+                    }
+                });
+                
+                // Handle form submissions
+                document.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    if (e.target.id === 'loginForm') {
+                        handleLogin();
+                    }
+                    
+                    if (e.target.id === 'registerForm') {
+                        handleRegister();
+                    }
+                });
+                
+                // Handle navigation links in auth pages
+                document.addEventListener('click', function(e) {
+                    if (e.target.id === 'goToRegisterLink' || e.target.closest('#goToRegisterLink')) {
+                        e.preventDefault();
+                        loadPage('register');
+                    }
+                    
+                    if (e.target.id === 'goToLoginLink' || e.target.closest('#goToLoginLink')) {
+                        e.preventDefault();
+                        loadPage('login');
+                    }
+                });
+            }
+            
+            function loadPage(page) {
+                state.currentPage = page;
+                const appElement = document.getElementById('app');
+                
+                // Clear the app container
+                appElement.innerHTML = '';
+                
+                // Load the appropriate template
+                let template;
+                switch(page) {
+                    case 'home':
+                        template = document.getElementById('home-page').content.cloneNode(true);
+                        break;
+                    case 'login':
+                        template = document.getElementById('login-page').content.cloneNode(true);
+                        break;
+                    case 'register':
+                        template = document.getElementById('register-page').content.cloneNode(true);
+                        break;
+                    case 'dashboard':
+                        template = document.getElementById('dashboard-page').content.cloneNode(true);
+                        break;
+                    case 'design-editor':
+                        template = document.getElementById('design-editor').content.cloneNode(true);
+                        break;
+                    default:
+                        template = document.getElementById('home-page').content.cloneNode(true);
+                }
+                
+                appElement.appendChild(template);
+                
+                // Initialize the page after loading
+                switch(page) {
+                    case 'dashboard':
+                        initDashboard();
+                        break;
+                    case 'design-editor':
+                        initDesignEditor();
+                        break;
+                }
+            }
+            
+            function handleLogin() {
+                const email = document.getElementById('loginEmail').value;
+                const password = document.getElementById('loginPassword').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                const alertDiv = document.getElementById('loginAlert');
+                
+                // Simple validation
+                if (!email || !password) {
+                    showAlert(alertDiv, 'Email dan password harus diisi');
+                    return;
+                }
+                
+                // Find user
+                const user = state.users.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    // Login successful
+                    state.currentUser = user;
+                    
+                    // Save session
+                    const sessionData = {
+                        email: user.email,
+                        timestamp: new Date().toISOString()
+                    };
+                    
+                    if (rememberMe) {
+                        localStorage.setItem('visora_session', JSON.stringify(sessionData));
+                    } else {
+                        sessionStorage.setItem('visora_session', JSON.stringify(sessionData));
+                    }
+                    
+                    // Redirect to dashboard
+                    loadPage('dashboard');
+                } else {
+                    showAlert(alertDiv, 'Email atau password salah');
+                }
+            }
+            
+            function handleRegister() {
+                const name = document.getElementById('registerName').value;
+                const email = document.getElementById('registerEmail').value;
+                const password = document.getElementById('registerPassword').value;
+                const confirmPassword = document.getElementById('registerConfirmPassword').value;
+                const acceptTerms = document.getElementById('acceptTerms').checked;
+                const alertDiv = document.getElementById('registerAlert');
+                
+                // Validation
+                if (!name || !email || !password || !confirmPassword) {
+                    showAlert(alertDiv, 'Semua field harus diisi');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showAlert(alertDiv, 'Password minimal 6 karakter');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    showAlert(alertDiv, 'Password tidak cocok');
+                    return;
+                }
+                
+                if (!acceptTerms) {
+                    showAlert(alertDiv, 'Anda harus menyetujui Syarat & Ketentuan');
+                    return;
+                }
+                
+                // Check if user already exists
+                if (state.users.some(u => u.email === email)) {
+                    showAlert(alertDiv, 'Email sudah terdaftar');
+                    return;
+                }
+                
+                // Create new user
+                const newUser = {
+                    id: state.users.length + 1,
+                    name: name,
+                    email: email,
+                    password: password, // In a real app, this should be hashed
+                    type: 'free', // Default to free plan
+                    joinDate: new Date().toISOString()
+                };
+                
+                state.users.push(newUser);
+                saveUsersToStorage();
+                
+                // Auto login
+                state.currentUser = newUser;
+                
+                // Save session
+                const sessionData = {
+                    email: newUser.email,
+                    timestamp: new Date().toISOString()
+                };
+                
+                localStorage.setItem('visora_session', JSON.stringify(sessionData));
+                
+                // Redirect to dashboard
+                loadPage('dashboard');
+            }
+            
+            function showAlert(alertElement, message) {
+                alertElement.textContent = message;
+                alertElement.classList.remove('d-none');
+                
+                // Hide alert after 5 seconds
+                setTimeout(() => {
+                    alertElement.classList.add('d-none');
+                }, 5000);
+            }
+            
+            function logout() {
+                state.currentUser = null;
+                localStorage.removeItem('visora_session');
+                sessionStorage.removeItem('visora_session');
+                loadPage('home');
+            }
+            
+            function initDashboard() {
+                if (!state.currentUser) {
+                    loadPage('login');
+                    return;
+                }
+                
+                // Update user info
+                document.getElementById('userName').textContent = state.currentUser.name;
+                document.getElementById('userType').textContent = state.currentUser.type === 'premium' ? 'Premium User' : 'Free User';
+                document.getElementById('welcomeUserName').textContent = state.currentUser.name.split(' ')[0];
+                document.getElementById('userPlan').textContent = state.currentUser.type === 'premium' ? 'Premium Plan' : 'Free Plan';
+                
+                // Set user avatar initials
+                const initials = state.currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                document.getElementById('userAvatar').textContent = initials;
+                
+                // Load user's designs
+                loadUserDesigns();
+                
+                // Update counters
+                updateDashboardCounters();
+                
+                // Set up dashboard navigation
+                setupDashboardNavigation();
+                
+                // Show the main dashboard page by default
+                showDashboardPage('dashboard-main');
+            }
+            
+            function setupDashboardNavigation() {
+                const sidebarLinks = document.querySelectorAll('.sidebar-menu a');
+                sidebarLinks.forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        // Remove active class from all links
+                        sidebarLinks.forEach(l => l.classList.remove('active'));
+                        
+                        // Add active class to clicked link
+                        this.classList.add('active');
+                        
+                        // Show the corresponding page
+                        const pageId = this.getAttribute('data-page');
+                        showDashboardPage(pageId);
+                    });
+                });
+            }
+            
+            function showDashboardPage(pageId) {
+                // Hide all dashboard pages
+                const pages = document.querySelectorAll('.dashboard-page');
+                pages.forEach(page => page.classList.add('d-none'));
+                
+                // Show the selected page
+                const selectedPage = document.getElementById(pageId);
+                if (selectedPage) {
+                    selectedPage.classList.remove('d-none');
+                    
+                    // Update dashboard title
+                    const titleMap = {
+                        'dashboard-main': 'Dashboard',
+                        'my-designs': 'Desain Saya',
+                        'templates-page': 'Template',
+                        'ai-tools': 'AI Tools',
+                        'account-settings': 'Pengaturan'
+                    };
+                    
+                    document.getElementById('dashboardTitle').textContent = titleMap[pageId] || 'Dashboard';
+                    
+                    // Load specific page data
+                    if (pageId === 'my-designs') {
+                        loadAllDesigns();
+                    } else if (pageId === 'templates-page') {
+                        loadTemplates();
+                    }
+                }
+            }
+            
+            function loadUserDesigns() {
+                const recentDesignsContainer = document.getElementById('recentDesigns');
+                if (!recentDesignsContainer) return;
+                
+                // Get user's designs
+                const userDesigns = state.designs.filter(d => d.userId === state.currentUser.id);
+                
+                // Show only 3 most recent designs
+                const recentDesigns = userDesigns.slice(0, 3);
+                
+                recentDesignsContainer.innerHTML = '';
+                
+                if (recentDesigns.length === 0) {
+                    recentDesignsContainer.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">Anda belum memiliki desain. Buat desain pertama Anda!</p></div>';
+                    return;
+                }
+                
+                recentDesigns.forEach(design => {
+                    const designCard = createDesignCard(design);
+                    recentDesignsContainer.appendChild(designCard);
+                });
+            }
+            
+            function loadAllDesigns() {
+                const allDesignsContainer = document.getElementById('allDesigns');
+                if (!allDesignsContainer) return;
+                
+                // Get user's designs
+                const userDesigns = state.designs.filter(d => d.userId === state.currentUser.id);
+                
+                allDesignsContainer.innerHTML = '';
+                
+                if (userDesigns.length === 0) {
+                    allDesignsContainer.innerHTML = '<div class="col-12 text-center py-5"><p class="text-muted">Anda belum memiliki desain. Buat desain pertama Anda!</p></div>';
+                    return;
+                }
+                
+                userDesigns.forEach(design => {
+                    const designCard = createDesignCard(design, true);
+                    allDesignsContainer.appendChild(designCard);
+                });
+            }
+            
+            function createDesignCard(design, fullWidth = false) {
+                const colClass = fullWidth ? 'col-md-6 col-lg-4 mb-4' : 'col-md-6 mb-3';
+                
+                const div = document.createElement('div');
+                div.className = colClass;
+                div.innerHTML = `
+                    <div class="design-card">
+                        <div class="design-preview">
+                            <i class="${design.thumbnail}"></i>
+                        </div>
+                        <div class="design-info">
+                            <h6 class="design-title">${design.name}</h6>
+                            <p class="design-date">${formatDate(design.createdAt)}</p>
+                            <div class="d-flex justify-content-between">
+                                <button class="btn btn-sm btn-outline-primary edit-design-btn" data-id="${design.id}">Edit</button>
+                                <button class="btn btn-sm btn-outline-secondary download-design-btn" data-id="${design.id}">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add event listeners to buttons
+                div.querySelector('.edit-design-btn').addEventListener('click', function() {
+                    // In a real app, this would load the design into the editor
+                    alert('Fitur edit desain akan segera tersedia!');
+                });
+                
+                div.querySelector('.download-design-btn').addEventListener('click', function() {
+                    alert('Fitur download desain akan segera tersedia!');
+                });
+                
+                return div;
+            }
+            
+            function loadTemplates() {
+                const templateContainer = document.getElementById('templateGallery');
+                if (!templateContainer) return;
+                
+                const templates = [
+                    { name: 'Instagram Post', icon: 'fab fa-instagram', color: 'bg-primary' },
+                    { name: 'Facebook Cover', icon: 'fab fa-facebook-f', color: 'bg-info' },
+                    { name: 'YouTube Thumbnail', icon: 'fab fa-youtube', color: 'bg-danger' },
+                    { name: 'LinkedIn Post', icon: 'fab fa-linkedin-in', color: 'bg-primary' },
+                    { name: 'Twitter Header', icon: 'fab fa-twitter', color: 'bg-info' },
+                    { name: 'Presentation Slide', icon: 'fas fa-presentation', color: 'bg-warning' },
+                    { name: 'Business Card', icon: 'fas fa-address-card', color: 'bg-success' },
+                    { name: 'Flyer', icon: 'fas fa-newspaper', color: 'bg-secondary' }
+                ];
+                
+                templateContainer.innerHTML = '';
+                
+                templates.forEach(template => {
+                    const col = document.createElement('div');
+                    col.className = 'col-md-6 col-lg-3 mb-4';
+                    col.innerHTML = `
+                        <div class="card template-card card-shadow">
+                            <div class="template-img ${template.color} text-white">
+                                <i class="${template.icon} fa-2x"></i>
+                            </div>
+                            <div class="p-3">
+                                <h6 class="fw-bold">${template.name}</h6>
+                                <button class="btn btn-sm btn-outline-primary w-100 use-template-btn">Gunakan</button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    col.querySelector('.use-template-btn').addEventListener('click', function() {
+                        loadPage('design-editor');
+                    });
+                    
+                    templateContainer.appendChild(col);
+                });
+            }
+            
+            function updateDashboardCounters() {
+                // Update design count
+                const userDesigns = state.designs.filter(d => d.userId === state.currentUser.id);
+                document.getElementById('designCount').textContent = userDesigns.length;
+                
+                // Update template count (hardcoded for demo)
+                document.getElementById('templateCount').textContent = '15';
+                
+                // Update storage usage
+                const storagePercent = Math.min(userDesigns.length * 10, 100);
+                document.getElementById('storageUsed').textContent = `${storagePercent}%`;
+                
+                // Update progress bar
+                const progressBar = document.querySelector('.progress-bar');
+                if (progressBar) {
+                    progressBar.style.width = `${storagePercent}%`;
+                }
+            }
+            
+            function formatDate(dateString) {
+                const options = { year: 'numeric', month: 'short', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString('id-ID', options);
+            }
+            
+            function initDesignEditor() {
+                if (!state.currentUser) {
+                    loadPage('login');
+                    return;
+                }
+                
+                // Initialize canvas
+                initCanvas();
+                
+                // Set up editor event listeners
+                setupEditorEvents();
+                
+                // Load initial canvas elements
+                loadCanvasElements();
+            }
+            
+            function initCanvas() {
+                const canvas = document.getElementById('canvas');
+                
+                // Set canvas background
+                canvas.style.backgroundColor = '#ffffff';
+                
+                // Add grid background pattern
+                canvas.style.backgroundImage = `
+                    linear-gradient(rgba(0, 0, 0, 0.1) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 0, 0, 0.1) 1px, transparent 1px)
+                `;
+                canvas.style.backgroundSize = '20px 20px';
+            }
+            
+            function setupEditorEvents() {
+                // Tool selection
+                document.querySelectorAll('.editor-toolbar .btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // Remove active class from all tools
+                        document.querySelectorAll('.editor-toolbar .btn').forEach(b => b.classList.remove('active'));
+                        
+                        // Add active class to selected tool
+                        this.classList.add('active');
+                        
+                        // Set active tool
+                        const tool = this.id.replace('Tool', '');
+                        console.log('Selected tool:', tool);
+                    });
+                });
+                
+                // Set select tool as active by default
+                document.getElementById('selectTool').classList.add('active');
+                
+                // Canvas size change
+                document.getElementById('canvasSize').addEventListener('change', function() {
+                    const canvas = document.getElementById('canvas');
+                    const size = this.value;
+                    
+                    switch(size) {
+                        case 'instagram':
+                            canvas.style.width = '600px';
+                            canvas.style.height = '600px';
+                            break;
+                        case 'facebook':
+                            canvas.style.width = '800px';
+                            canvas.style.height = '420px';
+                            break;
+                        case 'presentation':
+                            canvas.style.width = '960px';
+                            canvas.style.height = '540px';
+                            break;
+                        case 'poster':
+                            canvas.style.width = '595px';
+                            canvas.style.height = '842px';
+                            break;
+                        default:
+                            canvas.style.width = '800px';
+                            canvas.style.height = '600px';
+                    }
+                });
+                
+                // Background color change
+                document.getElementById('bgColor').addEventListener('input', function() {
+                    const canvas = document.getElementById('canvas');
+                    canvas.style.backgroundColor = this.value;
+                });
+                
+                // Background type buttons
+                document.getElementById('bgSolid').addEventListener('click', function() {
+                    // In a real app, this would show solid color options
+                    console.log('Solid background selected');
+                });
+                
+                document.getElementById('bgGradient').addEventListener('click', function() {
+                    // In a real app, this would show gradient options
+                    console.log('Gradient background selected');
+                });
+                
+                // Element drag and drop to canvas
+                document.querySelectorAll('.element-item').forEach(item => {
+                    item.addEventListener('dragstart', function(e) {
+                        e.dataTransfer.setData('text/plain', this.getAttribute('data-type'));
+                    });
+                });
+                
+                const canvas = document.getElementById('canvas');
+                canvas.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                });
+                
+                canvas.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    const elementType = e.dataTransfer.getData('text/plain');
+                    addElementToCanvas(elementType, e.offsetX, e.offsetY);
+                });
+                
+                // Zoom buttons
+                document.getElementById('zoomInBtn').addEventListener('click', function() {
+                    if (state.zoomLevel < 300) {
+                        state.zoomLevel += 10;
+                        updateZoom();
+                    }
+                });
+                
+                document.getElementById('zoomOutBtn').addEventListener('click', function() {
+                    if (state.zoomLevel > 20) {
+                        state.zoomLevel -= 10;
+                        updateZoom();
+                    }
+                });
+                
+                // Save and export buttons
+                document.getElementById('saveDesignBtn').addEventListener('click', function() {
+                    saveDesign();
+                });
+                
+                document.getElementById('exportDesignBtn').addEventListener('click', function() {
+                    exportDesign();
+                });
+            }
+            
+            function addElementToCanvas(type, x, y) {
+                const canvas = document.getElementById('canvas');
+                const elementId = 'element-' + Date.now();
+                
+                let element;
+                
+                switch(type) {
+                    case 'text':
+                        element = document.createElement('div');
+                        element.className = 'canvas-element';
+                        element.id = elementId;
+                        element.style.left = x + 'px';
+                        element.style.top = y + 'px';
+                        element.style.width = '150px';
+                        element.style.height = '40px';
+                        element.style.backgroundColor = 'rgba(255, 255, 255, 0.8)';
+                        element.style.border = '1px solid #ccc';
+                        element.style.padding = '5px';
+                        element.contentEditable = true;
+                        element.textContent = 'Klik untuk mengedit teks';
+                        
+                        // Add resize handle
+                        const resizeHandle = document.createElement('div');
+                        resizeHandle.className = 'element-resize-handle';
+                        element.appendChild(resizeHandle);
+                        
+                        // Add rotate handle
+                        const rotateHandle = document.createElement('div');
+                        rotateHandle.className = 'element-rotate-handle';
+                        element.appendChild(rotateHandle);
+                        break;
+                        
+                    case 'rectangle':
+                        element = document.createElement('div');
+                        element.className = 'canvas-element';
+                        element.id = elementId;
+                        element.style.left = x + 'px';
+                        element.style.top = y + 'px';
+                        element.style.width = '100px';
+                        element.style.height = '80px';
+                        element.style.backgroundColor = 'rgba(157, 142, 241, 0.7)';
+                        
+                        // Add resize handle
+                        const rectResizeHandle = document.createElement('div');
+                        rectResizeHandle.className = 'element-resize-handle';
+                        element.appendChild(rectResizeHandle);
+                        
+                        // Add rotate handle
+                        const rectRotateHandle = document.createElement('div');
+                        rectRotateHandle.className = 'element-rotate-handle';
+                        element.appendChild(rectRotateHandle);
+                        break;
+                        
+                    case 'circle':
+                        element = document.createElement('div');
+                        element.className = 'canvas-element';
+                        element.id = elementId;
+                        element.style.left = x + 'px';
+                        element.style.top = y + 'px';
+                        element.style.width = '80px';
+                        element.style.height = '80px';
+                        element.style.backgroundColor = 'rgba(255, 107, 107, 0.7)';
+                        element.style.borderRadius = '50%';
+                        
+                        // Add resize handle
+                        const circleResizeHandle = document.createElement('div');
+                        circleResizeHandle.className = 'element-resize-handle';
+                        element.appendChild(circleResizeHandle);
+                        
+                        // Add rotate handle
+                        const circleRotateHandle = document.createElement('div');
+                        circleRotateHandle.className = 'element-rotate-handle';
+                        element.appendChild(circleRotateHandle);
+                        break;
+                }
+                
+                if (element) {
+                    canvas.appendChild(element);
+                    
+                    // Make element draggable and selectable
+                    makeElementInteractive(element);
+                    
+                    // Add to layers list
+                    addToLayersList(elementId, type);
+                    
+                    // Add to state
+                    state.canvasElements.push({
+                        id: elementId,
+                        type: type,
+                        x: x,
+                        y: y,
+                        width: element.style.width,
+                        height: element.style.height
+                    });
+                }
+            }
+            
+            function makeElementInteractive(element) {
+                let isDragging = false;
+                let isResizing = false;
+                let isRotating = false;
+                let startX, startY, startWidth, startHeight, startAngle = 0;
+                
+                // Select element on click
+                element.addEventListener('mousedown', function(e) {
+                    // Remove selection from all elements
+                    document.querySelectorAll('.canvas-element').forEach(el => {
+                        el.classList.remove('selected');
+                    });
+                    
+                    // Add selection to this element
+                    this.classList.add('selected');
+                    state.selectedElement = this.id;
+                    
+                    // Update layers selection
+                    updateLayersSelection();
+                    
+                    // Prevent text selection when dragging
+                    e.preventDefault();
+                    
+                    // Check if clicked on resize handle
+                    if (e.target.classList.contains('element-resize-handle')) {
+                        isResizing = true;
+                        startX = e.clientX;
+                        startY = e.clientY;
+                        startWidth = parseInt(getComputedStyle(this).width, 10);
+                        startHeight = parseInt(getComputedStyle(this).height, 10);
+                    }
+                    // Check if clicked on rotate handle
+                    else if (e.target.classList.contains('element-rotate-handle')) {
+                        isRotating = true;
+                        const rect = this.getBoundingClientRect();
+                        const centerX = rect.left + rect.width / 2;
+                        const centerY = rect.top + rect.height / 2;
+                        startAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * 180 / Math.PI;
+                    }
+                    // Otherwise, start dragging
+                    else {
+                        isDragging = true;
+                        const rect = this.getBoundingClientRect();
+                        startX = e.clientX - rect.left;
+                        startY = e.clientY - rect.top;
+                    }
+                });
+                
+                // Handle mouse movement
+                document.addEventListener('mousemove', function(e) {
+                    if (isDragging && element.classList.contains('selected')) {
+                        const canvas = document.getElementById('canvas');
+                        const canvasRect = canvas.getBoundingClientRect();
+                        
+                        let newX = e.clientX - canvasRect.left - startX;
+                        let newY = e.clientY - canvasRect.top - startY;
+                        
+                        // Keep element within canvas bounds
+                        const elementWidth = parseInt(getComputedStyle(element).width, 10);
+                        const elementHeight = parseInt(getComputedStyle(element).height, 10);
+                        
+                        newX = Math.max(0, Math.min(newX, canvasRect.width - elementWidth));
+                        newY = Math.max(0, Math.min(newY, canvasRect.height - elementHeight));
+                        
+                        element.style.left = newX + 'px';
+                        element.style.top = newY + 'px';
+                    }
+                    
+                    if (isResizing && element.classList.contains('selected')) {
+                        const dx = e.clientX - startX;
+                        const dy = e.clientY - startY;
+                        
+                        const newWidth = Math.max(20, startWidth + dx);
+                        const newHeight = Math.max(20, startHeight + dy);
+                        
+                        element.style.width = newWidth + 'px';
+                        element.style.height = newHeight + 'px';
+                    }
+                    
+                    if (isRotating && element.classList.contains('selected')) {
+                        const rect = element.getBoundingClientRect();
+                        const centerX = rect.left + rect.width / 2;
+                        const centerY = rect.top + rect.height / 2;
+                        const angle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * 180 / Math.PI;
+                        const rotation = angle - startAngle;
+                        
+                        element.style.transform = `rotate(${rotation}deg)`;
+                    }
+                });
+                
+                // Handle mouse up
+                document.addEventListener('mouseup', function() {
+                    isDragging = false;
+                    isResizing = false;
+                    isRotating = false;
+                });
+            }
+            
+            function addToLayersList(elementId, type) {
+                const layersList = document.getElementById('layersList');
+                if (!layersList) return;
+                
+                const layerItem = document.createElement('div');
+                layerItem.className = 'element-item layer-item';
+                layerItem.dataset.id = elementId;
+                
+                let icon, label;
+                
+                switch(type) {
+                    case 'text':
+                        icon = 'fas fa-font';
+                        label = 'Text Box';
+                        break;
+                    case 'rectangle':
+                        icon = 'fas fa-square';
+                        label = 'Rectangle';
+                        break;
+                    case 'circle':
+                        icon = 'fas fa-circle';
+                        label = 'Circle';
+                        break;
+                    default:
+                        icon = 'fas fa-question';
+                        label = 'Element';
+                }
+                
+                layerItem.innerHTML = `
+                    <div class="element-icon">
+                        <i class="${icon}"></i>
+                    </div>
+                    <div class="flex-grow-1">${label}</div>
+                    <div class="layer-actions">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                `;
+                
+                // Add click event to select layer
+                layerItem.addEventListener('click', function() {
+                    // Select the corresponding element on canvas
+                    const element = document.getElementById(elementId);
+                    if (element) {
+                        // Remove selection from all elements
+                        document.querySelectorAll('.canvas-element').forEach(el => {
+                            el.classList.remove('selected');
+                        });
+                        
+                        // Add selection to this element
+                        element.classList.add('selected');
+                        state.selectedElement = elementId;
+                        
+                        // Update layers selection
+                        updateLayersSelection();
+                    }
+                });
+                
+                layersList.appendChild(layerItem);
+            }
+            
+            function updateLayersSelection() {
+                document.querySelectorAll('.layer-item').forEach(item => {
+                    item.classList.remove('selected');
+                    
+                    if (item.dataset.id === state.selectedElement) {
+                        item.classList.add('selected');
+                    }
+                });
+            }
+            
+            function loadCanvasElements() {
+                // For demo purposes, add a few elements to the canvas
+                setTimeout(() => {
+                    addElementToCanvas('text', 100, 100);
+                    addElementToCanvas('rectangle', 200, 200);
+                    addElementToCanvas('circle', 400, 150);
+                }, 100);
+            }
+            
+            function updateZoom() {
+                const canvasContainer = document.querySelector('.editor-canvas-container');
+                canvasContainer.style.transform = `scale(${state.zoomLevel / 100})`;
+                document.getElementById('zoomLevel').textContent = `${state.zoomLevel}%`;
+            }
+            
+            function saveDesign() {
+                // In a real app, this would save the design to localStorage or server
+                const designName = document.getElementById('designName').value || 'Desain Tanpa Nama';
+                
+                // Create new design
+                const newDesign = {
+                    id: state.designs.length + 1,
+                    name: designName,
+                    type: 'custom',
+                    createdAt: new Date().toISOString(),
+                    thumbnail: 'fas fa-palette',
+                    userId: state.currentUser.id
+                };
+                
+                state.designs.push(newDesign);
+                saveDesignsToStorage();
+                
+                // Show success message
+                alert(`Desain "${designName}" berhasil disimpan!`);
+            }
+            
+            function exportDesign() {
+                // In a real app, this would export the design as an image
+                alert('Desain berhasil di-export sebagai PNG!');
+            }
+        });
+    </script>
+</body>
+</html>
